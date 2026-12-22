@@ -293,4 +293,11 @@ func TestApplicationStatusRate(t *testing.T) {
 	if run(t, h, "applications", "status", "7", "--set", "Rejected", "--yes"); body == nil || body["rate"] != nil {
 		t.Fatalf("rate sent without --rate: %v", body)
 	}
+	for _, extra := range [][]string{nil, {"--rate", "0"}} {
+		body = nil
+		args := append([]string{"applications", "status", "7", "--set", "Negotiating", "--yes"}, extra...)
+		if _, _, code := run(t, h, args...); code != exitUsage || body != nil {
+			t.Fatalf("%v: code=%d body=%v", extra, code, body)
+		}
+	}
 }
