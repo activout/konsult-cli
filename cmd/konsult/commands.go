@@ -493,6 +493,9 @@ func applicationsCmd() *cobra.Command {
 			if !oneOf(set, appStatuses) {
 				return fail(exitUsage, "--set must be one of %s", strings.Join(appStatuses, ", "))
 			}
+			if set == "Negotiating" && rate <= 0 {
+				return fail(exitUsage, "--set Negotiating needs --rate greater than 0")
+			}
 			body := map[string]any{"id": idVal(a[0]), "status": set}
 			if reply != "" {
 				body["reply"] = reply
